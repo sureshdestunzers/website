@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHK Tecs - EPUB, NIMAS XML & Web Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #d71920 0%, #a01418 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(215, 25, 32, 0.2);
+        }
+        
+        .header-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .tagline {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .admin-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        nav {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 10px 0;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            color: #d71920;
+            border-bottom-color: #d71920;
+        }
+        
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #d71920;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .service-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #d71920;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card h3 {
+            color: #d71920;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .service-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 13px;
+        }
+        
+        .feature-list i {
+            color: #d71920;
+            margin-right: 8px;
+            width: 16px;
+        }
+        
+        #home {
+            background: linear-gradient(135deg, #d71920 0%, #a01418 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        #home h2 {
+            color: white;
+            font-size: 48px;
+        }
+        
+        #home p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #d71920;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        #services {
+            background: white;
+        }
+        
+        #about {
+            background: #f8f9fa;
+        }
+        
+        #startup {
+            background: white;
+        }
+        
+        #contact {
+            background: #f8f9fa;
+        }
+        
+        .about-text {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .about-text h3 {
+            color: #d71920;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .about-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .info-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-box h4 {
+            color: #d71920;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .info-box p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .info-box a {
+            color: #d71920;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .info-box a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #a01418 0%, #d71920 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            #home h2 {
+                font-size: 28px;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-top">
+        <div class="header-content">
+            <svg class="logo-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" style="width: 55px; height: 55px;">
+                <polygon points="0,40 100,0 200,40" fill="white"/>
+                <rect x="15" y="40" width="170" height="55" fill="white" rx="8"/>
+                <text x="35" y="85" font-size="50" font-weight="bold" fill="#d71920" font-family="Poppins">B</text>
+                <text x="75" y="85" font-size="50" font-weight="bold" fill="#d71920" font-family="Poppins">H</text>
+                <text x="120" y="85" font-size="50" font-weight="bold" fill="#d71920" font-family="Poppins">K</text>
+            </svg>
+            <div>
+                <h1>BHK TECH</h1>
+                <p class="tagline">Digital Innovation & Publishing Excellence</p>
+            </div>
+        </div>
+        <a href="admin.html" class="admin-btn">🔧 Admin Panel</a>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-container">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="about.html">About</a>
+        <a href="startup.html">Startup</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- HOME SECTION WITH SERVICES DETAILS -->
+<section id="home" style="position: relative; overflow: hidden;">
+    <!-- Faded Background Pattern -->
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, #d71920 0%, #a01418 50%, #d71920 100%); z-index: 0; opacity: 1;"></div>
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
+        z-index: 1;"></div>
+    <div style="position: relative; z-index: 2; text-align: center; color: white;">
+        <h2 style="font-size: 56px; font-weight: 700; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">Your Digital Publishing Partner</h2>
+        <p style="font-size: 20px; margin-bottom: 35px; opacity: 0.95; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">Expert EPUB & NIMAS XML Services • Web Development • Digital Marketing</p>
+        <a href="#services" class="btn" style="background: white; color: #d71920; padding: 14px 40px; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-block; transition: all 0.3s; box-shadow: 0 6px 20px rgba(0,0,0,0.2);">Explore Our Services ↓</a>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services">
+    <h2>Our Premium Services</h2>
+    
+    <div class="services-grid">
+        <!-- EPUB XML -->
+        <div class="service-card">
+            <h3>📚 EPUB XML Conversion</h3>
+            <p><strong>Transform your content into professional EPUB format</strong> for digital publishing across all major e-reader platforms including Kindle, Apple Books, and more.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Professional EPUB3 Conversion</li>
+                <li><i class="fas fa-check-circle"></i> Cross-platform Compatibility</li>
+                <li><i class="fas fa-check-circle"></i> Quality Assurance & Testing</li>
+                <li><i class="fas fa-check-circle"></i> SEO Optimized Format</li>
+                <li><i class="fas fa-check-circle"></i> Fast Turnaround Time</li>
+            </ul>
+        </div>
+        
+        <!-- NIMAS XML -->
+        <div class="service-card">
+            <h3>🎯 NIMAS XML Creation</h3>
+            <p><strong>Specialized XML development for educational content</strong> with full accessibility compliance and standards adherence for digital distribution.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> NIMAS Compliant Development</li>
+                <li><i class="fas fa-check-circle"></i> Accessibility Standards Met</li>
+                <li><i class="fas fa-check-circle"></i> Educational Content Optimization</li>
+                <li><i class="fas fa-check-circle"></i> Metadata Integration</li>
+                <li><i class="fas fa-check-circle"></i> Quality Validation Testing</li>
+            </ul>
+        </div>
+        
+        <!-- WEB DEVELOPMENT -->
+        <div class="service-card">
+            <h3>💻 Web Development</h3>
+            <p><strong>Custom web solutions designed for performance, beauty, and user experience.</strong> From responsive websites to complex web applications.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Responsive Design</li>
+                <li><i class="fas fa-check-circle"></i> Fast Performance Optimization</li>
+                <li><i class="fas fa-check-circle"></i> Security Best Practices</li>
+                <li><i class="fas fa-check-circle"></i> Mobile-First Development</li>
+                <li><i class="fas fa-check-circle"></i> SEO Friendly Code</li>
+            </ul>
+        </div>
+        
+        <!-- DIGITAL MARKETING -->
+        <div class="service-card">
+            <h3>📊 Digital Marketing</h3>
+            <p><strong>Comprehensive marketing strategies</strong> to boost your online presence, increase visibility, and drive meaningful customer engagement.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> SEO & SEM Optimization</li>
+                <li><i class="fas fa-check-circle"></i> Social Media Management</li>
+                <li><i class="fas fa-check-circle"></i> Content Strategy & Creation</li>
+                <li><i class="fas fa-check-circle"></i> Analytics & Reporting</li>
+                <li><i class="fas fa-check-circle"></i> Conversion Optimization</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+    <h2>About SURESH Tech</h2>
+    
+    <div class="about-text">
+        <h3>We Are a Startup 🚀</h3>
+        <p><strong>SURESH Tech is a growing startup</strong> born from the vision of transforming digital publishing. We started with the understanding that traditional publishing needed innovation, personalized service, and cutting-edge technology to thrive in the digital age.</p>
+        
+        <p>As a <strong>startup, our strengths are agility and innovation.</strong> We move fast, think creatively, and deliver personalized solutions. Every team member is passionate about their work and dedicated to client success.</p>
+        
+        <p>Our <strong>startup story is one of continuous growth and learning.</strong> We've evolved from a small team with a big vision into a recognized player in digital publishing, still maintaining our startup mentality of excellence, integrity, and customer-first approach.</p>
+    </div>
+    
+    <div class="about-text">
+        <h3>📋 Why Choose SURESH Tecs?</h3>
+        <ul class="feature-list">
+            <li><i class="fas fa-check-circle"></i> Personalized Service - We know every client personally</li>
+            <li><i class="fas fa-check-circle"></i> Agile & Innovative - We adapt quickly and stay ahead</li>
+            <li><i class="fas fa-check-circle"></i> Quality Driven - Meticulous attention to detail</li>
+            <li><i class="fas fa-check-circle"></i> Always Available - 24/7 Support for our clients</li>
+            <li><i class="fas fa-check-circle"></i> Proven Track Record - 100+ successful projects</li>
+        </ul>
+    </div>
+</section>
+
+<!-- STARTUP SECTION -->
+<section id="startup">
+    <h2>Our Startup Mission & Quality</h2>
+    
+    <div class="about-text">
+        <h3>✨ Quality Excellence</h3>
+        <p>Every project undergoes rigorous quality assurance. We deliver flawless results that exceed client expectations and industry standards. Quality is not negotiable at BHK Tech.</p>
+    </div>
+    
+    <div class="services-grid">
+        <div class="service-card">
+            <h3>⭐ Quality Excellence</h3>
+            <p>Rigorous quality assurance on every project. Flawless execution exceeding industry standards.</p>
+        </div>
+        
+        <div class="service-card">
+            <h3>🎯 Precision & Accuracy</h3>
+            <p>Meticulous attention to detail - from XML structures to design pixels, precision is our hallmark.</p>
+        </div>
+        
+        <div class="service-card">
+            <h3>🤝 Client Focus</h3>
+            <p>Your success is our priority. We listen, understand, and deliver tailored solutions.</p>
+        </div>
+        
+        <div class="service-card">
+            <h3>🛡️ Reliability & Trust</h3>
+            <p>Consistent delivery and transparent communication. 24/7 support defines our relationships.</p>
+        </div>
+        
+        <div class="service-card">
+            <h3>📈 Continuous Improvement</h3>
+            <p>Always evolving - learning from experience and adopting new technologies daily.</p>
+        </div>
+        
+        <div class="service-card">
+            <h3>🔗 Partnership</h3>
+            <p>Not just service providers - we're your partners in success and growth.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+    <h2>Contact SURESH Tech</h2>
+    
+    <div class="contact-info">
+        <div class="info-box">
+            <h4>📧 Email</h4>
+            <p><a href="mailto:bhktecs@gmail.com">bhktecs@gmail.com</a></p>
+        </div>
+        
+        <div class="info-box">
+            <h4>🌐 Website</h4>
+            <p><a href="http://bhktecs.in" target="_blank">bhktecs.in</a></p>
+        </div>
+        
+        <div class="info-box">
+            <h4>📱 Phone</h4>
+            <p><a href="tel:+918056388809">+91 8056388809</a></p>
+        </div>
+        
+        <div class="info-box">
+            <h4>📍 Office Location</h4>
+            <p>Trichy, K.K Nagar, Reddynagar 1/1, India</p>
+        </div>
+    </div>
+    
+    <div class="about-text">
+        <h3>🏢 Our Other Business</h3>
+        <p>We also operate <strong><a href="http://www.bhkconstructionS.com" target="_blank" style="color: #d71920; font-weight: bold;">BHK Construction →</a></strong></p>
+        <p style="color: #666; font-size: 14px; margin-top: 10px;">A trusted name in high-quality construction and infrastructure development. Visit their website to learn more about our construction services.</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 SURESH Tecs. All Rights Reserved.</p>
+    <div>
+        <a href="about.html">About</a>
+        <a href="startup.html">Startup</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin Panel</a>
+    </div>
+</footer>
+
+</body>
+</html>

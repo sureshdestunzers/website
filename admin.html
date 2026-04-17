@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - BHK TECS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #d71920;
+            --dark-red: #a01418;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #666666;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light-gray);
+            color: var(--text-dark);
+        }
+
+        /* LOGIN STYLES */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .login-box {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .login-header i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .login-header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .login-form {
+            padding: 30px;
+        }
+
+        .login-form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .login-form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .login-form-group input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(215, 25, 32, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(215, 25, 32, 0.3);
+        }
+
+        .login-error {
+            color: #721c24;
+            background: #f8d7da;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 13px;
+            display: none;
+            border: 1px solid #f5c6cb;
+        }
+
+        .login-footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            padding: 0 30px 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ADMIN PANEL STYLES */
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(215, 25, 32, 0.2);
+        }
+
+        .admin-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .admin-nav {
+            background: var(--white);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .admin-nav a {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .admin-nav a:hover {
+            background: var(--dark-red);
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: var(--primary-red);
+            margin-bottom: 30px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group input[type="file"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .btn {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--dark-red);
+        }
+
+        .upload-preview {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .preview-item {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+
+        .preview-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .preview-item .delete-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .preview-item:hover .delete-btn {
+            opacity: 1;
+        }
+
+        .info-box {
+            background: rgba(215, 25, 32, 0.1);
+            border-left: 4px solid var(--primary-red);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 0 15px;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .admin-header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-lock"></i>
+                <h1>Admin Access</h1>
+                <p>Secure Portal for BHK TECS Administrators</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="login-form-group">
+                    <label for="adminUserId"><i class="fas fa-user"></i> User ID:</label>
+                    <input type="text" id="adminUserId" placeholder="Enter your user ID" required autofocus>
+                </div>
+
+                <div class="login-form-group">
+                    <label for="adminPassword"><i class="fas fa-key"></i> Password:</label>
+                    <input type="password" id="adminPassword" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="login-btn"><i class="fas fa-arrow-right"></i> Login</button>
+
+                <div id="loginError" class="login-error"></div>
+            </form>
+
+            <p class="login-footer">
+                <i class="fas fa-shield-alt"></i> Secure area - restricted access only
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN PANEL (Hidden until logged in) -->
+<div id="adminPanel" style="display: none;">
+
+    <div class="admin-header">
+        <div class="admin-header-top">
+            <h1><i class="fas fa-cog"></i> Admin Panel</h1>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+        <p style="margin: 10px 0 0 0;">Manage Your Website Content</p>
+    </div>
+
+    <div class="admin-nav">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Website</a>
+        <a href="#logo"><i class="fas fa-image"></i> Logo</a>
+        <a href="#gallery"><i class="fas fa-images"></i> Gallery</a>
+        <a href="#company"><i class="fas fa-info-circle"></i> Company Info</a>
+    </div>
+
+    <div class="admin-container">
+
+        <!-- LOGO MANAGEMENT -->
+        <div class="section" id="logo">
+            <h2><i class="fas fa-image"></i> Logo Management</h2>
+            <div class="info-box"><i class="fas fa-info-circle"></i> Upload your company logo (PNG, JPG, SVG)</div>
+            <div id="logoSuccess" class="success-message"><i class="fas fa-check"></i> Logo uploaded!</div>
+            <form id="logoForm">
+                <div class="form-group">
+                    <label for="logoInput">Select Logo File:</label>
+                    <input type="file" id="logoInput" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-upload"></i> Upload</button>
+            </form>
+            <div class="upload-preview" id="logoPreview">
+                <div class="preview-item"><i class="fas fa-image" style="font-size: 30px; color: #ccc;"></i></div>
+            </div>
+        </div>
+
+        <!-- GALLERY MANAGEMENT -->
+        <div class="section" id="gallery">
+            <h2><i class="fas fa-images"></i> Portfolio Gallery</h2>
+            <div class="info-box"><i class="fas fa-info-circle"></i> Upload multiple images (Max 10)</div>
+            <div id="gallerySuccess" class="success-message"><i class="fas fa-check"></i> Images uploaded!</div>
+            <form id="galleryForm">
+                <div class="form-group">
+                    <label for="galleryInput">Select Image Files:</label>
+                    <input type="file" id="galleryInput" accept="image/*" multiple required>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-upload"></i> Upload to Gallery</button>
+            </form>
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Current Gallery:</h3>
+            <div class="upload-preview" id="galleryPreview">
+                <p style="color: #999;">No images yet</p>
+            </div>
+        </div>
+
+        <!-- COMPANY INFO -->
+        <div class="section" id="company">
+            <h2><i class="fas fa-info-circle"></i> Company Information</h2>
+            <div class="info-box"><i class="fas fa-info-circle"></i> Update your company details</div>
+            <div id="companySuccess" class="success-message"><i class="fas fa-check"></i> Saved!</div>
+            <form id="companyForm">
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="companyEmail">Email:</label>
+                        <input type="email" id="companyEmail" placeholder="bhktech@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="companyPhone">Phone:</label>
+                        <input type="tel" id="companyPhone" placeholder="+91 8056388809">
+                    </div>
+                </div>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="companyLocation">Location:</label>
+                        <input type="text" id="companyLocation" placeholder="Trichy" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="companyTagline">Tagline:</label>
+                        <input type="text" id="companyTagline" placeholder="Digital Innovation & Publishing Excellence">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="companyAbout">About:</label>
+                    <textarea id="companyAbout" rows="4" placeholder="Company description..."></textarea>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-save"></i> Save</button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const VALID_USERID = 'bhktecs@123';
+    const VALID_PASSWORD = 'BHKtecs@123';
+
+    function checkAdminLogin() {
+        const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+        document.getElementById('loginScreen').style.display = isLoggedIn ? 'none' : 'flex';
+        document.getElementById('adminPanel').style.display = isLoggedIn ? 'block' : 'none';
+        if (isLoggedIn) initializeAdminPanel();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userId = document.getElementById('adminUserId').value.trim();
+        const password = document.getElementById('adminPassword').value;
+        const errorMsg = document.getElementById('loginError');
+
+        if (userId === VALID_USERID && password === VALID_PASSWORD) {
+            localStorage.setItem('adminLoggedIn', 'true');
+            errorMsg.style.display = 'none';
+            document.getElementById('loginForm').reset();
+            checkAdminLogin();
+        } else {
+            errorMsg.textContent = '❌ Invalid credentials. Try again.';
+            errorMsg.style.display = 'block';
+            document.getElementById('adminPassword').value = '';
+        }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        if (confirm('Logout?')) {
+            localStorage.setItem('adminLoggedIn', 'false');
+            checkAdminLogin();
+            document.getElementById('loginForm').reset();
+        }
+    });
+
+    function initializeAdminPanel() {
+        const companyData = JSON.parse(localStorage.getItem('companyInfo')) || {};
+        document.getElementById('companyEmail').value = companyData.email || '';
+        document.getElementById('companyPhone').value = companyData.phone || '';
+        document.getElementById('companyLocation').value = companyData.location || '';
+        document.getElementById('companyTagline').value = companyData.tagline || '';
+        document.getElementById('companyAbout').value = companyData.about || '';
+
+        const logoData = localStorage.getItem('headerLogo');
+        if (logoData) {
+            document.getElementById('logoPreview').innerHTML = `<div class="preview-item"><img src="${logoData}"></div>`;
+        }
+
+        loadGalleryPreview();
+    }
+
+    document.getElementById('logoForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const file = document.getElementById('logoInput').files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                localStorage.setItem('headerLogo', event.target.result);
+                document.getElementById('logoPreview').innerHTML = `<div class="preview-item"><img src="${event.target.result}"></div>`;
+                showMessage('logoSuccess');
+                document.getElementById('logoInput').value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    document.getElementById('galleryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const files = document.getElementById('galleryInput').files;
+        const galleryData = JSON.parse(localStorage.getItem('portfolioGallery')) || [];
+
+        if (galleryData.length + files.length > 10) {
+            alert('Maximum 10 images allowed');
+            return;
+        }
+
+        let filesProcessed = 0;
+        Array.from(files).forEach((file) => {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                galleryData.push(event.target.result);
+                filesProcessed++;
+                if (filesProcessed === files.length) {
+                    localStorage.setItem('portfolioGallery', JSON.stringify(galleryData));
+                    loadGalleryPreview();
+                    showMessage('gallerySuccess');
+                    document.getElementById('galleryInput').value = '';
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+
+    document.getElementById('companyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const companyData = {
+            email: document.getElementById('companyEmail').value,
+            phone: document.getElementById('companyPhone').value,
+            location: document.getElementById('companyLocation').value,
+            tagline: document.getElementById('companyTagline').value,
+            about: document.getElementById('companyAbout').value
+        };
+        localStorage.setItem('companyInfo', JSON.stringify(companyData));
+        showMessage('companySuccess');
+    });
+
+    function deleteGalleryImage(index) {
+        const gallery = JSON.parse(localStorage.getItem('portfolioGallery')) || [];
+        gallery.splice(index, 1);
+        localStorage.setItem('portfolioGallery', JSON.stringify(gallery));
+        loadGalleryPreview();
+    }
+
+    function loadGalleryPreview() {
+        const gallery = JSON.parse(localStorage.getItem('portfolioGallery')) || [];
+        const preview = document.getElementById('galleryPreview');
+        if (gallery.length > 0) {
+            preview.innerHTML = gallery.map((img, i) => `
+                <div class="preview-item">
+                    <img src="${img}">
+                    <button type="button" class="delete-btn" onclick="deleteGalleryImage(${i})">×</button>
+                </div>
+            `).join('');
+        }
+    }
+
+    function showMessage(id) {
+        const msg = document.getElementById(id);
+        msg.style.display = 'block';
+        setTimeout(() => msg.style.display = 'none', 3000);
+    }
+
+    window.addEventListener('load', checkAdminLogin);
+</script>
+
+</body>
+</html>
